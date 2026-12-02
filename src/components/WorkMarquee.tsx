@@ -25,7 +25,15 @@ const assetModules = import.meta.glob('../assets/*.{jpeg,jpg,png}', {
   import: 'default',
   query: '?url',
 }) as Record<string, string>;
-const resolveAsset = (name: string) => assetModules[`../assets/${name}`] ?? '';
+// The Prestons ducted install (Tree of Life Worship Centre, 30 Nov 2026):
+// JED's own shoot, graded to match the reel behind the About section.
+const shootModules = import.meta.glob('../assets/jed-install/*.jpg', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+}) as Record<string, string>;
+const resolveAsset = (name: string) =>
+  assetModules[`../assets/${name}`] ?? shootModules[`../assets/jed-install/${name}`] ?? '';
 
 type Tile = {
   file: string;
@@ -57,6 +65,23 @@ const ROW_TWO: Tile[] = [
   { file: 'Jed Action 2.jpeg', title: 'JED in Action', location: 'Western Sydney', type: 'Commercial' },
   { file: 'commercial 4.jpeg', title: 'Commercial Fitout', location: 'North Sydney', type: 'Commercial' },
   { file: 'Commercial.jpeg', title: 'Commercial Fitout', location: 'North Sydney', type: 'Commercial' },
+];
+
+// Row three is one job end to end rather than a mix: the ducted install at
+// the Tree of Life Worship Centre in Prestons, shot by JED's own crew.
+const PRESTONS = 'Ducted System Install — Tree of Life Worship Centre';
+const ROW_THREE: Tile[] = [
+  { file: 'prestons-ducted-2070.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2037.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2020.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-1992.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2062.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2041.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2015.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2064.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2055.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-1999.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2026.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
 ];
 
 function MarqueeTile({ tile, onOpen }: { tile: Tile; onOpen: () => void }) {
@@ -129,6 +154,7 @@ export function WorkMarquee() {
       <div className="marquee-strip flex flex-col gap-1 overflow-hidden sm:gap-1.5">
         <MarqueeRow tiles={ROW_ONE} direction="left" duration={70} onOpen={setActive} />
         <MarqueeRow tiles={ROW_TWO} direction="right" duration={85} onOpen={setActive} />
+        <MarqueeRow tiles={ROW_THREE} direction="left" duration={78} onOpen={setActive} />
       </div>
 
       <Dialog open={Boolean(active)} onOpenChange={(open) => !open && setActive(null)}>

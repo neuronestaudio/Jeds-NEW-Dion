@@ -1,5 +1,17 @@
 ---
 import ServicePage from '@/layouts/ServicePage.astro';
+import photo1 from '@/assets/jed-install/prestons-ducted-2020.jpg?url';
+import photo2 from '@/assets/jed-install/prestons-ducted-2064.jpg?url';
+import photo3 from '@/assets/jed-install/prestons-ducted-2062.jpg?url';
+import photo4 from '@/assets/jed-install/prestons-ducted-2037.jpg?url';
+
+// Ducted install at the Tree of Life Worship Centre, Prestons (Nov 2026).
+const photos = [
+  { src: photo1, alt: 'JED technicians raising a ducted unit to the ceiling from a scissor lift and ladder' },
+  { src: photo2, alt: 'JED technician on a ladder lifting a ducted unit into position under the roof truss' },
+  { src: photo3, alt: 'JED team raising a ducted air conditioning unit with ladders and a winch stand' },
+  { src: photo4, alt: 'JED technicians assembling ducted units on site at a Prestons worship centre' },
+];
 
 const faqs = [
   { q: 'Can I zone my ducted system?', a: 'Yes. Zoning allows you to heat/cool selected areas for comfort and efficiency.' },
@@ -22,5 +34,8 @@ const faqs = [
   pointsHeading="Benefits of Ducted Systems"
   points={['Whole-home climate control', 'Discreet vents and minimal visual impact', 'Zoning options for energy efficiency']}
   faqs={faqs}
+  photos={photos}
+  photosHeading="Recent ducted install: Prestons"
+  photosIntro="A commercial ducted system going into the Tree of Life Worship Centre in Prestons, installed by our own team."
   quoteHeading="Request a Quote"
 />

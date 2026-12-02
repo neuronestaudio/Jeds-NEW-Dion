@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, Shield, Clock, Award, Sparkles, BadgeCheck } from 'lucide-react';
 // Client-supplied render (936x1681, portrait).
@@ -67,9 +67,48 @@ const reasons = [
 export function WhyChooseUs() {
   const stingRef = useRef<HTMLVideoElement>(null);
   const [logoPlaying, setLogoPlaying] = useState(false);
+  // The section's backdrop reel only runs while the section is on screen, and
+  // not at all for reduced-motion users (they keep the poster frame).
+  const reelRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = reelRef.current;
+    if (!v) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { rootMargin: '200px 0px' },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section id="about" className="py-12 sm:py-16 md:py-24 bg-card/30">
+    <section id="about" className="relative isolate overflow-hidden py-12 sm:py-16 md:py-24 bg-card/30">
+      {/* Backdrop: the Prestons ducted install reel (Tree of Life Worship
+          Centre, Nov 2026) with the titles stripped, muted and looping at 50%
+          over the brick wall. -z-10 inside the section's own stacking context
+          keeps it under the copy but over the .brick wallpaper. A soft scrim
+          under the left column keeps the paragraph legible where the footage
+          is brightest; it fades out towards the photo card. */}
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <video
+          ref={reelRef}
+          className="h-full w-full object-cover opacity-50"
+          poster="/about-reel-poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        >
+          <source src="/about-reel-mobile.mp4" media="(max-width: 767px)" />
+          <source src="/about-reel.mp4" />
+        </video>
+        <div className="absolute inset-0 bg-background/15 lg:bg-gradient-to-r lg:from-background/55 lg:via-background/15 lg:to-transparent" />
+      </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left: copy. Centred on mobile, back to the original left
