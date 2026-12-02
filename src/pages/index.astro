@@ -29,15 +29,17 @@ import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
       in the earlier slot the other one held. ServicePathways.tsx is unused
       but left intact, not deleted. */}
   <ServicesCoverflow client:visible />
+  {/* Recent Work sits straight under Services: what we do, then proof of it. */}
+  <ProjectsGallery client:visible />
   <SocialReels client:visible />
   <ReviewsSection client:visible />
   <div class="brick"><TrustBar client:visible /></div>
-  <ProjectsGallery client:visible />
   {/* One wrapper, not three: the brick is background-attachment: fixed, so a
-      single wall behind all three reads as continuous with no seams. */}
+      single wall behind all three reads as continuous with no seams. The
+      installation process closes the page, after the service areas. */}
   <div class="brick">
     <WhyChooseUs client:visible />
-    <ProcessSection client:visible />
     <ServiceAreasTeaser />
+    <ProcessSection client:visible />
   </div>
 </Base>
