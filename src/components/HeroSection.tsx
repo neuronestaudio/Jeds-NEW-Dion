@@ -155,10 +155,13 @@ export function HeroSection({ variant = 'a' }: Props) {
             <source src="/about-reel-mobile.mp4" media="(max-width: 767px)" />
             <source src="/about-reel.mp4" />
           </video>
-          {/* Heavier page-colour veil than A in the light theme: the footage
-              is a dark, tungsten-lit hall, and the dark mark and headline
-              need a lighter ground to hold. Dark theme keeps A's shadow. */}
-          <div className="absolute inset-0 bg-background/60 dark:bg-black/35" />
+          {/* Light theme: a lighter page-colour veil than before (the 60%
+              wash read as flat and milky) plus a dark vignette that shades
+              the edges and the foot of the frame, so the footage keeps its
+              contrast while the centre, where the mark and headline sit,
+              stays the lightest part. Dark theme keeps A's flat shadow. */}
+          <div className="absolute inset-0 bg-background/35 dark:bg-black/35" />
+          <div className="hero-reel-vignette absolute inset-0 dark:hidden" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent sm:h-32 lg:h-40" />
         </div>
       ) : (

@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import type { Backdrop } from '@/data/backdrops';
 import QuotePanel from '@/components/QuotePanel.astro';
 import QuoteFormInline from '@/components/QuoteFormInline';
 import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
@@ -21,11 +23,14 @@ interface Props {
   photos?: { src: string; alt: string }[];
   photosHeading?: string;
   photosIntro?: string;
+  /** Photo behind the page header (src/data/backdrops.ts). */
+  backdrop?: Backdrop;
 }
 
 const {
   path, title, description, serviceType, breadcrumb, heading, intro, pointsHeading, points, faqs, quoteHeading,
   photos = [], photosHeading = 'Recent work', photosIntro = 'From the project gallery: installed by our own team.',
+  backdrop,
 } = Astro.props;
 
 const serviceLd = {
@@ -50,8 +55,9 @@ const serviceLd = {
     faqJsonLd(faqs),
   ]}
 >
-  <section class="py-16 md:py-24">
-    <div class="container mx-auto px-4">
+  <section class="relative overflow-hidden py-16 md:py-24">
+    {backdrop && <PageBackdrop src={backdrop.src} pos={backdrop.pos} />}
+    <div class="container relative mx-auto px-4">
       <span class="eyebrow">{breadcrumb}</span>
       <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">{heading}</h1>
       <p class="text-muted-foreground text-lg max-w-3xl mb-10">{intro}</p>

@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import { BACKDROPS } from '@/data/backdrops';
 import QuotePanel from '@/components/QuotePanel.astro';
 import QuoteFormInline from '@/components/QuoteFormInline';
 import CtaRow from '@/components/CtaRow';
@@ -33,6 +35,7 @@ const sydneyCount = SUBURBS.length;
   jsonLd={[breadcrumbJsonLd([{ name: 'Service Areas', path: '/service-areas' }])]}
 >
   <section class="relative py-16 md:py-24 section-glow">
+    <PageBackdrop src={BACKDROPS.serviceAreas.src} pos={BACKDROPS.serviceAreas.pos} />
     <div class="container mx-auto px-4 sm:px-6 lg:px-10 relative">
       <p class="eyebrow mb-4">Service areas</p>
       <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 max-w-4xl">

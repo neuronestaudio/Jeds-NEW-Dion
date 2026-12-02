@@ -1,5 +1,6 @@
 ---
 import ServicePage from '@/layouts/ServicePage.astro';
+import { BACKDROPS } from '@/data/backdrops';
 
 const faqs = [
   { q: 'Do you offer emergency repairs?', a: 'Yes. We provide rapid response for urgent breakdowns across Sydney.' },
@@ -22,5 +23,6 @@ const faqs = [
   pointsHeading="Common Faults We Fix"
   points={['No cooling or heating', 'Unusual noises or vibrations', 'Water leaks and drainage issues']}
   faqs={faqs}
+  backdrop={BACKDROPS.repair}
   quoteHeading="Request a Repair"
 />

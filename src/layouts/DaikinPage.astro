@@ -15,6 +15,8 @@
  *  - the generic /service pages are linked from every page via ServiceLinks.
  */
 import Base from '@/layouts/Base.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import { BACKDROPS } from '@/data/backdrops';
 import QuotePanel from '@/components/QuotePanel.astro';
 import QuoteFormInline from '@/components/QuoteFormInline';
 import CtaRow from '@/components/CtaRow';
@@ -97,6 +99,7 @@ const quoteSource = `daikin-${page.slug || 'pillar'}`;
 <Base title={page.title} description={page.description} path={path} jsonLd={jsonLd}>
   {/* Hero */}
   <section class="relative py-16 md:py-24 section-glow">
+    <PageBackdrop src={BACKDROPS.daikin.src} pos={BACKDROPS.daikin.pos} />
     <div class="container mx-auto px-4 sm:px-6 lg:px-10 relative">
       <nav aria-label="Breadcrumb" class="mb-5 text-xs text-muted-foreground">
         <ol class="flex flex-wrap items-center gap-1.5">

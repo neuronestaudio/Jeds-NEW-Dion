@@ -19,6 +19,8 @@ import CtaRow from '@/components/CtaRow';
 import TrustBadges from '@/components/TrustBadges';
 import ProcessSteps from '@/components/ProcessSteps';
 import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import { BACKDROPS } from '@/data/backdrops';
 import { HUBS, hubPath } from '@/data/hubs';
 import { BUSINESS_ID, SITE, breadcrumbJsonLd, faqJsonLd } from '@/data/site';
 
@@ -116,6 +118,7 @@ const serviceLd = {
   ]}
 >
   <section class="relative py-16 md:py-24 section-glow">
+    <PageBackdrop src={BACKDROPS.installation.src} pos={BACKDROPS.installation.pos} />
     <div class="container mx-auto px-4 sm:px-6 lg:px-10 relative">
       <nav aria-label="Breadcrumb" class="mb-5 text-xs text-muted-foreground">
         <ol class="flex flex-wrap items-center gap-1.5">

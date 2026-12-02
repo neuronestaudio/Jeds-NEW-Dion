@@ -1886,3 +1886,45 @@ a.q-row:hover { background: hsl(0 0% 100% / 0.14); border-color: hsl(0 0% 100% /
 .ab-toggle__opt[aria-current="page"] { color: hsl(220 22% 8%); background: #e4f03c; }
 .ab-toggle__off { margin-left: 0.3rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 999px; color: hsl(0 0% 100% / 0.55); font-size: 0.95rem; }
 .ab-toggle__off:hover { color: #fff; background: hsl(0 0% 100% / 0.1); }
+
+/* =========================================================================
+   Inner-page photo backdrop (src/components/PageBackdrop.astro). The photo
+   is cover-cropped; the veil is page colour, heavy on the left under the
+   copy and lighter to the right so the frame shows; the shade fades the
+   foot of the section into the page so the next section joins cleanly.
+   ========================================================================= */
+/* A fixed band, not the whole section: on the long ServicePage header the
+   photo would otherwise run behind the photo strip and the FAQs. The shade
+   fades it into the page at its own foot wherever that lands. */
+.page-backdrop { position: absolute; inset: 0 0 auto 0; height: clamp(440px, 74vh, 720px); overflow: hidden; pointer-events: none; }
+.page-backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.page-backdrop__veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, hsl(var(--background) / 0.9) 0%, hsl(var(--background) / 0.82) 40%, hsl(var(--background) / 0.55) 72%, hsl(var(--background) / 0.4) 100%);
+}
+.dark .page-backdrop__veil {
+  background:
+    linear-gradient(to right, hsl(var(--background) / 0.9) 0%, hsl(var(--background) / 0.8) 40%, hsl(var(--background) / 0.5) 72%, hsl(var(--background) / 0.35) 100%);
+}
+.page-backdrop__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, hsl(var(--background) / 0.35) 0%, transparent 25%, transparent 55%, hsl(var(--background)) 100%);
+}
+@media (max-width: 1023px) {
+  .page-backdrop__veil { background: hsl(var(--background) / 0.8); }
+}
+
+/* Hero B light-theme vignette: dark at the edges and foot, clear in the
+   middle where the mark and headline sit. */
+.hero-reel-vignette {
+  background:
+    radial-gradient(ellipse 62% 70% at 50% 42%, transparent 30%, hsl(220 30% 8% / 0.42) 100%),
+    linear-gradient(to top, hsl(220 30% 8% / 0.35) 0%, transparent 38%);
+}
+
+/* Light theme, video hero: a soft light halo behind the dark headline line
+   so it reads over the dark hall without whitening the whole frame. */
+html:not(.dark) [data-hero="b"] .hero-headline-primary {
+  text-shadow: 0 0 22px hsl(0 0% 100% / 0.75), 0 0 6px hsl(0 0% 100% / 0.6), 0 1px 1px hsl(0 0% 100% / 0.5);
+}

@@ -6,6 +6,8 @@
  * disagree with the suburb pages beneath it.
  */
 import Base from '@/layouts/Base.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import { HUB_BACKDROPS, backdropFor } from '@/data/backdrops';
 import QuotePanel from '@/components/QuotePanel.astro';
 import QuoteFormInline from '@/components/QuoteFormInline';
 import CtaRow from '@/components/CtaRow';
@@ -20,6 +22,7 @@ export function getStaticPaths() {
 }
 
 const { hub } = Astro.props as { hub: Hub };
+const backdrop = HUB_BACKDROPS[hub.slug] ?? backdropFor(hub.slug);
 const path = hubPath(hub);
 const byZone = (zone: Zone) =>
   SUBURBS.filter((s) => s.zone === zone).sort((a, b) => a.name.localeCompare(b.name));
@@ -55,6 +58,7 @@ const serviceLd = {
   ]}
 >
   <section class="relative py-16 md:py-24 section-glow">
+    <PageBackdrop src={backdrop.src} pos={backdrop.pos} />
     <div class="container mx-auto px-4 sm:px-6 lg:px-10 relative">
       <nav aria-label="Breadcrumb" class="mb-5 text-xs text-muted-foreground">
         <ol class="flex flex-wrap items-center gap-1.5">

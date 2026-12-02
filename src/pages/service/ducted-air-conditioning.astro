@@ -1,5 +1,6 @@
 ---
 import ServicePage from '@/layouts/ServicePage.astro';
+import { BACKDROPS } from '@/data/backdrops';
 import photo1 from '@/assets/jed-install/prestons-ducted-2020.jpg?url';
 import photo2 from '@/assets/jed-install/prestons-ducted-2064.jpg?url';
 import photo3 from '@/assets/jed-install/prestons-ducted-2062.jpg?url';
@@ -34,6 +35,7 @@ const faqs = [
   pointsHeading="Benefits of Ducted Systems"
   points={['Whole-home climate control', 'Discreet vents and minimal visual impact', 'Zoning options for energy efficiency']}
   faqs={faqs}
+  backdrop={BACKDROPS.ducted}
   photos={photos}
   photosHeading="Recent ducted install: Prestons"
   photosIntro="A commercial ducted system going into the Tree of Life Worship Centre in Prestons, installed by our own team."

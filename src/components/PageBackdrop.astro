@@ -1,0 +1,21 @@
+---
+/**
+ * A photo behind an inner page's first section: one graded frame from the
+ * Prestons install (src/data/backdrops.ts), cover-cropped, sitting under a
+ * veil that is heaviest on the left where the copy is and fades to the page
+ * colour at the bottom so the next section joins without a seam. Place it
+ * as the first child of a `relative` section whose own content is also
+ * `relative`, so the content paints above it.
+ */
+interface Props {
+  src: string;
+  pos?: string;
+}
+const { src, pos = '50% 50%' } = Astro.props;
+---
+
+<div class="page-backdrop" aria-hidden="true">
+  <img src={src} alt="" decoding="async" fetchpriority="high" style={`object-position:${pos}`} />
+  <div class="page-backdrop__veil"></div>
+  <div class="page-backdrop__shade"></div>
+</div>

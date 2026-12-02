@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import { BACKDROPS } from '@/data/backdrops';
 import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
 import { breadcrumbJsonLd, faqJsonLd } from '@/data/site';
 
@@ -70,8 +72,9 @@ const services = [
   path="/services"
   jsonLd={[breadcrumbJsonLd([{ name: 'Services', path: '/services' }]), faqJsonLd(faqs)]}
 >
-  <section class="py-16 md:py-24 bg-card/30">
-    <div class="container mx-auto px-4">
+  <section class="relative overflow-hidden py-16 md:py-24 bg-card/30">
+    <PageBackdrop src={BACKDROPS.services.src} pos={BACKDROPS.services.pos} />
+    <div class="container relative mx-auto px-4">
       <span class="eyebrow">Services</span>
       <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Air Conditioning Services in Sydney</h1>
       <p class="text-muted-foreground text-lg max-w-2xl mb-10">

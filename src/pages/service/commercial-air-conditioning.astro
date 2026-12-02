@@ -12,6 +12,8 @@
  * size) for a "Recent commercial work" section.
  */
 import Base from '@/layouts/Base.astro';
+import PageBackdrop from '@/components/PageBackdrop.astro';
+import { BACKDROPS } from '@/data/backdrops';
 import QuotePanel from '@/components/QuotePanel.astro';
 import QuoteFormInline from '@/components/QuoteFormInline';
 import CtaRow from '@/components/CtaRow';
@@ -100,6 +102,7 @@ const serviceLd = {
   ]}
 >
   <section class="relative py-16 md:py-24 section-glow">
+    <PageBackdrop src={BACKDROPS.commercial.src} pos={BACKDROPS.commercial.pos} />
     <div class="container mx-auto px-4 sm:px-6 lg:px-10 relative">
       <nav aria-label="Breadcrumb" class="mb-5 text-xs text-muted-foreground">
         <ol class="flex flex-wrap items-center gap-1.5">
