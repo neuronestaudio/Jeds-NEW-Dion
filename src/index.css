@@ -1828,26 +1828,23 @@ a.q-row:hover { background: hsl(0 0% 100% / 0.14); border-color: hsl(0 0% 100% /
   background: linear-gradient(180deg, hsl(220 30% 5% / 0.28) 0%, transparent 28%, transparent 52%, hsl(220 30% 5% / 0.9) 100%);
   transition: opacity 0.4s ease;
 }
-/* The type chip: dark glass with a coloured dot — teal for homes, hi-vis for
-   commercial — so the two kinds scan at a glance without two chip colours
-   fighting the photos. */
+/* The type tag: a solid, slightly slanted label in the hero's condensed
+   face, not a glass pill. Residential is the site teal on white type,
+   Commercial is the hi-vis yellow from the reel's titles on near-black, so
+   the two kinds read as two colours of trade tape rather than two chips. */
 .bento-tile__kind {
-  position: absolute; top: 0.7rem; left: 0.7rem;
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.3rem 0.65rem 0.3rem 0.55rem; border-radius: 999px;
-  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff;
-  background: hsl(220 22% 7% / 0.58); border: 1px solid hsl(0 0% 100% / 0.22);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.16);
+  position: absolute; top: 0.75rem; left: 0.75rem;
+  display: inline-block; padding: 0.22rem 0.7rem 0.14rem 0.6rem;
+  font-family: var(--font-condensed); font-size: 0.86rem; font-weight: 400;
+  letter-spacing: 0.1em; line-height: 1.15; text-transform: uppercase;
+  color: #fff; background: hsl(197 52% 42%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.45rem) 100%, 0 100%);
+  box-shadow: 0 6px 14px -8px hsl(220 30% 4% / 0.8);
 }
-.bento-tile__kind::before {
-  content: ""; width: 0.45rem; height: 0.45rem; border-radius: 999px;
-  background: hsl(197 85% 62%); box-shadow: 0 0 10px hsl(197 85% 62% / 0.9);
+.bento-tile[data-kind="Commercial"] .bento-tile__kind {
+  color: hsl(220 22% 8%); background: #e4f03c;
 }
-.bento-tile[data-kind="Commercial"] .bento-tile__kind::before {
-  background: hsl(64 88% 58%); box-shadow: 0 0 10px hsl(64 88% 58% / 0.9);
-}
-@media (min-width: 640px) { .bento-tile__kind { top: 0.9rem; left: 0.9rem; font-size: 0.7rem; } }
+@media (min-width: 640px) { .bento-tile__kind { top: 0.95rem; left: 0.95rem; font-size: 0.95rem; padding-right: 0.8rem; } }
 .bento-tile__cap {
   position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.75rem;
   display: flex; flex-direction: column; gap: 0.1rem; color: #fff;
@@ -1876,3 +1873,24 @@ a.q-row:hover { background: hsl(0 0% 100% / 0.14); border-color: hsl(0 0% 100% /
   position: absolute; inset: 0; border-radius: 999px;
   background: hsl(var(--primary)); box-shadow: 0 8px 20px -10px hsl(var(--primary) / 0.8);
 }
+
+/* A/B hero switch (src/components/AbToggle.tsx). Bottom-left, out of the way
+   of the mobile call/quote bar and the chat widgets. */
+.ab-toggle {
+  position: fixed; left: 0.75rem; top: 5.4rem; z-index: 60;
+  display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.25rem 0.35rem 0.25rem 0.7rem;
+  border-radius: 999px; background: hsl(220 22% 8% / 0.9); color: #fff;
+  border: 1px solid hsl(0 0% 100% / 0.18); box-shadow: 0 12px 30px -14px hsl(220 30% 4% / 0.9);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+@media (min-width: 1024px) { .ab-toggle { top: auto; left: 0.9rem; bottom: 1.1rem; } }
+.ab-toggle__tag { margin-right: 0.45rem; opacity: 0.7; }
+.ab-toggle__opt {
+  display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 999px;
+  color: hsl(0 0% 100% / 0.75); transition: background 0.2s ease, color 0.2s ease;
+}
+.ab-toggle__opt:hover { color: #fff; background: hsl(0 0% 100% / 0.1); }
+.ab-toggle__opt[aria-current="page"] { color: hsl(220 22% 8%); background: #e4f03c; }
+.ab-toggle__off { margin-left: 0.3rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 999px; color: hsl(0 0% 100% / 0.55); font-size: 0.95rem; }
+.ab-toggle__off:hover { color: #fff; background: hsl(0 0% 100% / 0.1); }

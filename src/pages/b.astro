@@ -1,12 +1,9 @@
 ---
 /**
- * Homepage variant B — for comparison against `/`, not for visitors:
- * noindex, excluded from the sitemap, canonical points at itself.
- *
- *   - Hero B: the portrait render as a right-hand panel (HeroSection variant="b").
- *   - Every alternate section sits on a brick texture (`.brick` in index.css),
- *     which also strips that section's own flat background so the texture
- *     shows through.
+ * Homepage variant B — for comparison against `/`, not for visitors: noindex,
+ * excluded from the sitemap. Identical to index.astro except the hero, which
+ * runs the Prestons install reel instead of the lounge photo
+ * (HeroSection variant="b"). Keep the section list in step with index.astro.
  */
 import Base from '@/layouts/Base.astro';
 import HeroSection from '@/components/HeroSection';
@@ -20,6 +17,7 @@ import SocialReels from '@/components/SocialReels';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import ProcessSection from '@/components/ProcessSection';
 import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
+import AbToggle from '@/components/AbToggle';
 ---
 
 <Base
@@ -29,16 +27,27 @@ import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
   noindex
 >
   <HeroSection variant="b" client:load />
-  <div class="brick"><QuoteSection /></div>
+  {/* Hidden unless armed (visit /b or add ?ab) — see AbToggle.tsx. */}
+  <AbToggle current="b" client:load />
+  <QuoteSection />
   <BrandsSection client:visible />
-  {/* Same consolidation as / — ServicesCoverflow replaces ServicePathways
-      ("How Can We Help?") in this slot; ServicePathways.tsx is unused. */}
-  <div class="brick"><ServicesCoverflow client:visible /></div>
+  {/* Was two overlapping "what we offer" sections — the plain diagonal-panel
+      "How Can We Help?" (ServicePathways) and this carousel. The carousel is
+      the more complete, more recently built version, so it now stands alone
+      in the earlier slot the other one held. ServicePathways.tsx is unused
+      but left intact, not deleted. */}
+  <ServicesCoverflow client:visible />
+  {/* Recent Work sits straight under Services: what we do, then proof of it. */}
+  <ProjectsGallery client:visible />
   <SocialReels client:visible />
-  <div class="brick"><ReviewsSection client:visible /></div>
-  <TrustBar client:visible />
-  <div class="brick"><ProjectsGallery client:visible /></div>
-  <WhyChooseUs client:visible />
-  <div class="brick"><ProcessSection client:visible /></div>
-  <ServiceAreasTeaser />
+  <ReviewsSection client:visible />
+  <div class="brick"><TrustBar client:visible /></div>
+  {/* One wrapper, not three: the brick is background-attachment: fixed, so a
+      single wall behind all three reads as continuous with no seams. The
+      installation process closes the page, after the service areas. */}
+  <div class="brick">
+    <WhyChooseUs client:visible />
+    <ServiceAreasTeaser />
+    <ProcessSection client:visible />
+  </div>
 </Base>

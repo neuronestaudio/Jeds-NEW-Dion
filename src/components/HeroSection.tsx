@@ -17,7 +17,6 @@ import { trackEvent } from '@/lib/analytics';
 // Both rooms are the supplied renders (D:\CLIENTS\JED AIR\media), brand mark
 // retouched off the unit — JED sells Daikin and Haier.
 import loungeWide from '@/assets/hero/lounge.jpg?url';
-import loungePortrait from '@/assets/hero/lounge-portrait.jpg?url';
 
 /**
  * Hero, to the layered design: one room photo, the JED lockup building itself
@@ -25,11 +24,13 @@ import loungePortrait from '@/assets/hero/lounge-portrait.jpg?url';
  * size, and a frosted trust bar along the bottom edge. No form here — the
  * quote panel is the section directly below, and every CTA scrolls to it.
  *
- * Two variants, same copy and bar:
- *   a — the wide lounge as a full-bleed backdrop (the homepage).
- *   b — the portrait render as a full-height panel on the right, copy on
- *       page colour at the left; behind the copy on small screens. Lives at
- *       /b for testing.
+ * Two variants, same copy, layout and bar — only the backdrop differs:
+ *   a — the wide lounge render as a full-bleed photo (the homepage).
+ *   b — the Prestons ducted-install reel (the same text-free cut that runs
+ *       behind the About section) as a full-bleed, muted, looping video.
+ *       Lives at /b; AbToggle.tsx flips between the two for review.
+ *       (An earlier B — the portrait render as a right-hand panel — was
+ *       replaced by this on 2 Dec 2026.)
  *
  * Bar copy is limited to claims the site already makes elsewhere (footer
  * badges / trust bar). The reference design's "24/7" line is not used: JED's
@@ -73,6 +74,8 @@ export function HeroSection({ variant = 'a' }: Props) {
    * autoplay leaves the finished mark on screen instead of an empty box.
    */
   const stingRef = useRef<HTMLVideoElement>(null);
+  // Variant B's backdrop reel; null in A.
+  const reelRef = useRef<HTMLVideoElement>(null);
   const [lockupPlaying, setLockupPlaying] = useState(false);
   // True once the clip has finished building the mark, which is when the
   // sheen below can line up with it. A refused autoplay never fires
@@ -86,6 +89,11 @@ export function HeroSection({ variant = 'a' }: Props) {
     if (v) {
       v.muted = true;
       v.play().catch(() => {});
+    }
+    const reel = reelRef.current;
+    if (reel) {
+      reel.muted = true;
+      reel.play().catch(() => {});
     }
     // Same gate as the clip: reduced motion means a still mark and a still
     // headline, not a slideshow.
@@ -128,27 +136,28 @@ export function HeroSection({ variant = 'a' }: Props) {
       className="relative flex min-h-[88svh] flex-col justify-center overflow-hidden lg:min-h-[92vh]"
     >
       {isB ? (
-        /* B: the portrait as a right-hand panel from lg (its aspect is kept,
-           not cropped to landscape); full-bleed behind the copy below lg. */
+        /* B: the install reel, full-bleed, under the same veils A uses so the
+           copy and lockup sit on it exactly as they do on the photo. Started
+           by the effect above (not `autoplay`) so reduced motion keeps the
+           poster. Phones get the 854-wide encode. */
         <div className="absolute inset-0" aria-hidden="true">
-          <img
-            src={loungePortrait}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[50%_28%] dark:brightness-[0.82] lg:left-auto lg:w-[46%]"
-            decoding="async"
-            fetchPriority="high"
-          />
-          {/* seam: page colour fading onto the photo's left edge */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10 lg:from-background lg:via-background lg:to-transparent lg:[background-size:58%_100%] lg:bg-no-repeat" />
-          {/* A bare whisper of page colour in light, so the photo settles
-              without washing out — an 85%-strength veil here (previous pass)
-              made the panel read as blown-out white rather than "quiet".
-              Dark theme wants more than a colour-matched whisper: a flat 30%
-              black shadow, independent of the page background token. */}
-          <div className="absolute inset-0 bg-background/15 dark:bg-black/35" />
-          {/* Feathers the seam into whatever section follows: the flat veil
-              above ends abruptly otherwise, and the next section's own top
-              fade starts from a hard photo edge instead of blending into it. */}
+          <video
+            ref={reelRef}
+            className="h-full w-full object-cover object-[50%_45%]"
+            poster="/about-reel-poster.jpg"
+            muted
+            loop
+            playsInline
+            preload="auto"
+            tabIndex={-1}
+          >
+            <source src="/about-reel-mobile.mp4" media="(max-width: 767px)" />
+            <source src="/about-reel.mp4" />
+          </video>
+          {/* Heavier page-colour veil than A in the light theme: the footage
+              is a dark, tungsten-lit hall, and the dark mark and headline
+              need a lighter ground to hold. Dark theme keeps A's shadow. */}
+          <div className="absolute inset-0 bg-background/45 dark:bg-black/35" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent sm:h-32 lg:h-40" />
         </div>
       ) : (
@@ -213,12 +222,12 @@ export function HeroSection({ variant = 'a' }: Props) {
             sized in vw and wider than any narrow column — auto margins only
             centre a child that fits inside its parent. Variant B keeps its
             left-aligned column from lg, beside the portrait panel. */}
-        <div className={isB ? 'mx-auto max-w-xl text-center lg:mx-0 lg:max-w-[50%] lg:text-left' : 'mx-auto text-center'}>
+        <div className="mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mx-auto mb-6 inline-flex items-center gap-4 rounded-full border border-foreground/10 bg-background/70 px-5 py-2.5 shadow-[0_6px_24px_hsl(var(--foreground)/0.12)] backdrop-blur-md sm:gap-5 sm:px-6 lg:mx-0"
+            className="mx-auto mb-6 inline-flex items-center gap-4 rounded-full border border-foreground/10 bg-background/70 px-5 py-2.5 shadow-[0_6px_24px_hsl(var(--foreground)/0.12)] backdrop-blur-md sm:gap-5 sm:px-6"
             aria-label="Daikin and Haier certified dealer"
           >
             <img
@@ -314,7 +323,7 @@ export function HeroSection({ variant = 'a' }: Props) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className={`flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4${isB ? ' lg:justify-start' : ''}`}
+            className="flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4"
           >
             <Button variant="hero" size="xl" asChild>
               <a
@@ -367,7 +376,7 @@ export function HeroSection({ variant = 'a' }: Props) {
               // foreground text the others use.
               const isEnergy = t.label === 'Energy Efficient Solutions';
               return (
-                <li key={t.label} className={`flex items-center justify-center gap-4 px-5 py-4 sm:px-6 sm:py-5${isB ? ' lg:justify-start' : ''}`}>
+                <li key={t.label} className="flex items-center justify-center gap-4 px-5 py-4 sm:px-6 sm:py-5">
                   {/* The icon is the node — drawn at the full 44px with a light
                       stroke, rather than a small glyph floating inside a ring. */}
                   <t.icon

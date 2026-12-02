@@ -11,6 +11,7 @@ import SocialReels from '@/components/SocialReels';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import ProcessSection from '@/components/ProcessSection';
 import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
+import AbToggle from '@/components/AbToggle';
 ---
 
 <Base
@@ -21,6 +22,8 @@ import ServiceAreasTeaser from '@/components/ServiceAreasTeaser.astro';
   ogDescription="Daikin certified dealer. Professional installation, repairs & maintenance. 10-year workmanship warranty."
 >
   <HeroSection client:load />
+  {/* Hidden unless armed (visit /b or add ?ab) — see AbToggle.tsx. */}
+  <AbToggle current="a" client:load />
   <QuoteSection />
   <BrandsSection client:visible />
   {/* Was two overlapping "what we offer" sections — the plain diagonal-panel
