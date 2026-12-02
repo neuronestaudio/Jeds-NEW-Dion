@@ -60,7 +60,6 @@ const TILES: Tile[] = [
   { file: 'Commercial 2.jpeg', title: 'Commercial Fitout', location: 'North Sydney', type: 'Commercial', size: 'std' },
   { file: 'prestons-ducted-1983.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial', size: 'std', focus: '50% 60%' },
   { file: 'Ducted system install 2.jpeg', title: 'Ducted System Installation', location: 'Castle Hill', type: 'Residential', size: 'std' },
-  { file: 'Residential 5.jpeg', title: 'Modern Home Split System', location: 'Parramatta', type: 'Residential', size: 'std' },
 ];
 
 const SIZE_CLASS: Record<Size, string> = {
