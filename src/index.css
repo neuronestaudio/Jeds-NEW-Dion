@@ -971,15 +971,6 @@ a.q-row:hover { background: hsl(0 0% 100% / 0.14); border-color: hsl(0 0% 100% /
   object-fit: contain; object-position: center;
   transition: opacity 0.3s ease;
 }
-/* Variant B's column goes left-aligned from lg, so its mark sits flush left
-   to line up with the copy. The mark is centred inside the clip's frame with
-   10.7% of transparent margin on its left, so the box is pulled left by that
-   much rather than sitting indented. Variant A stays centred at every width. */
-@media (min-width: 1024px) {
-  [data-hero="b"] .hero-lockup-wrap {
-    margin-inline: calc(var(--lockup-w) * -0.107) 0;
-  }
-}
 /* Sized in vw, not against the copy column's own max-width, so the mark can
    grow well past the column and read as the hero's dominant element rather
    than a small mark above the headline — the "make the logo the forefront"
@@ -1890,6 +1881,7 @@ a.q-row:hover { background: hsl(0 0% 100% / 0.14); border-color: hsl(0 0% 100% /
   display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 999px;
   color: hsl(0 0% 100% / 0.75); transition: background 0.2s ease, color 0.2s ease;
 }
+.ab-toggle__opt--word { width: auto; padding: 0 0.7rem; }
 .ab-toggle__opt:hover { color: #fff; background: hsl(0 0% 100% / 0.1); }
 .ab-toggle__opt[aria-current="page"] { color: hsl(220 22% 8%); background: #e4f03c; }
 .ab-toggle__off { margin-left: 0.3rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 999px; color: hsl(0 0% 100% / 0.55); font-size: 0.95rem; }

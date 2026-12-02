@@ -25,10 +25,11 @@ import loungeWide from '@/assets/hero/lounge.jpg?url';
  * quote panel is the section directly below, and every CTA scrolls to it.
  *
  * Two variants, same copy, layout and bar — only the backdrop differs:
- *   a — the wide lounge render as a full-bleed photo (the homepage).
  *   b — the Prestons ducted-install reel (the same text-free cut that runs
  *       behind the About section) as a full-bleed, muted, looping video.
- *       Lives at /b; AbToggle.tsx flips between the two for review.
+ *       The homepage since 2 Dec 2026, after a side-by-side.
+ *   a — the wide lounge render as a full-bleed photo. Kept at /b for
+ *       comparison; AbToggle.tsx flips between the two for review.
  *       (An earlier B — the portrait render as a right-hand panel — was
  *       replaced by this on 2 Dec 2026.)
  *
@@ -157,7 +158,7 @@ export function HeroSection({ variant = 'a' }: Props) {
           {/* Heavier page-colour veil than A in the light theme: the footage
               is a dark, tungsten-lit hall, and the dark mark and headline
               need a lighter ground to hold. Dark theme keeps A's shadow. */}
-          <div className="absolute inset-0 bg-background/45 dark:bg-black/35" />
+          <div className="absolute inset-0 bg-background/60 dark:bg-black/35" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent sm:h-32 lg:h-40" />
         </div>
       ) : (
