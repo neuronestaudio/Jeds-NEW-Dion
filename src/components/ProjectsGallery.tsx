@@ -1,13 +1,12 @@
 import { motion } from 'framer-motion';
-import WorkMarquee from './WorkMarquee';
+import WorkBento from './WorkBento';
 
 /**
- * "Our Recent Work" header — restyled after a detailing studio's "Gallery"
- * section: eyebrow + headline on the left, a slash-separated category line
- * on the right at the headline's own baseline rather than centred above the
- * grid. The gallery itself (WorkMarquee) went from rounded cards in a
- * carousel to a full-bleed, contiguous diagonal-panel wall, the same shift
- * the reference makes.
+ * "Our Recent Work" header: eyebrow + headline on the left, a slash-separated
+ * category line on the right at the headline's own baseline. The gallery
+ * itself is now a labelled bento grid (WorkBento) with a Residential /
+ * Commercial filter; the earlier diagonal marquee wall (WorkMarquee.tsx) is
+ * unused but left intact, not deleted.
  */
 const CATEGORIES = ['Split Systems', 'Ducted AC', 'Commercial Fit-Outs'];
 
@@ -35,15 +34,13 @@ export function ProjectsGallery() {
         </motion.div>
       </div>
 
-      {/* Full-bleed: the rows should run past the container edges, so the
-          gallery sits outside the padded container above. */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <WorkMarquee />
+        <WorkBento />
       </motion.div>
     </section>
   );
