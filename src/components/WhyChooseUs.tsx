@@ -30,6 +30,11 @@ import tileExperience from '@/assets/jed-install/why/experience.jpg?url';
 import tileLicensed from '@/assets/jed-install/why/licensed.jpg?url';
 import tilePricing from '@/assets/jed-install/why/pricing.jpg?url';
 import tileClean from '@/assets/jed-install/why/clean.jpg?url';
+// The team photo (warehouse, 30 Nov 2026, Danny's Lightroom grade): one wide
+// 2.4:1 crop from lg where the strip runs the full container width, and a
+// 3:2 full-length crop for phones, where the strip is only ~360px wide.
+import teamWide from '@/assets/jed-install/team/team-wide.jpg?url';
+import teamMobile from '@/assets/jed-install/team/team-mobile.jpg?url';
 
 type Reason = {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
@@ -153,6 +158,33 @@ export function WhyChooseUs() {
         <div className="absolute inset-0 bg-background/10" />
       </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+        {/* The crew, before the reasons: a human face on the section the
+            About links land on. Wide strip, caption on a bottom scrim so it
+            adds no height of its own; the same card chrome as .why-card. */}
+        <motion.figure
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="team-photo mb-8 sm:mb-10 lg:mb-14"
+        >
+          <picture>
+            <source media="(max-width: 767px)" srcSet={teamMobile} />
+            <img
+              src={teamWide}
+              alt="The JED Air Conditioning team standing together at the warehouse"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span className="team-photo__scrim" aria-hidden="true" />
+          <figcaption className="team-photo__caption">
+            <span className="team-photo__kicker">Meet the team</span>
+            <span className="team-photo__line">
+              The JED Air Conditioning crew — the people who turn up to your install.
+            </span>
+          </figcaption>
+        </motion.figure>
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left: copy on a frosted panel. The paragraph was muted grey over
               moving footage and hard to read; a blurred panel in the page's
