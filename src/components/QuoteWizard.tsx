@@ -95,6 +95,9 @@ const URGENCIES = [
   },
 ] as const;
 
+/** Service types whose site visit carries the $200 call-out fee (JED, 3 Dec 2026). */
+const CALL_OUT_FEE_SERVICES = new Set(['repair', 'maintenance']);
+
 const STEP_LABELS = ['Service', 'Timing', 'Details'];
 const TOTAL_STEPS = 3;
 // 30s, matching the server-side guard in api/lead.ts. Two layers on
@@ -630,6 +633,19 @@ export function QuoteWizard({ source, compact = false, heading, subheading }: Pr
                       </span>
                     )}
                   </div>
+                )}
+
+                {/* Fee disclosure for repair and maintenance enquiries, so nobody
+                    books a site visit expecting a free diagnosis. Install and
+                    commercial quotes stay free, so they see nothing here. */}
+                {CALL_OUT_FEE_SERVICES.has(formData.serviceType) && (
+                  <p
+                    role="note"
+                    className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-foreground"
+                  >
+                    <strong className="font-semibold">Heads up:</strong> repair, breakdown and maintenance
+                    visits carry a $200 call-out fee. New installation quotes are free.
+                  </p>
                 )}
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
