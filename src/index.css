@@ -1706,29 +1706,39 @@ a.q-row:hover { background: hsl(0 0% 100% / 0.14); border-color: hsl(0 0% 100% /
   text-shadow: 0 1px 2px hsl(220 35% 4% / 0.85), 0 0 14px hsl(220 35% 4% / 0.7);
 }
 
-/* Team photo strip at the top of the About section (WhyChooseUs.tsx). Wide
-   on desktop so it never becomes a tall block, squarer on phones so faces
-   read; the caption sits on a bottom scrim inside the frame. */
+/* Team photo strip at the top of the About section (WhyChooseUs.tsx). On
+   phones the 3:2 full-length photo keeps the whole crew visible and the
+   caption sits under it on the dark card; from md the strip is a 2.4:1
+   banner with the caption on a bottom scrim inside the frame, so it never
+   becomes a tall block. */
 .team-photo {
   position: relative; overflow: hidden; isolation: isolate; margin-inline: 0;
-  border-radius: 1rem; aspect-ratio: 3 / 2;
+  border-radius: 1rem;
   background: hsl(220 22% 10%);
   border: 1px solid hsl(0 0% 100% / 0.1);
   box-shadow: 0 24px 54px -24px hsl(240 8% 10% / 0.55);
 }
-@media (min-width: 768px) { .team-photo { aspect-ratio: 2.4 / 1; border-radius: 1.25rem; } }
+.team-photo picture { display: block; position: relative; aspect-ratio: 3 / 2; }
 .team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.team-photo__scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 45%, hsl(220 30% 5% / 0.78) 100%);
-}
+.team-photo__scrim { display: none; }
 .team-photo__caption {
-  position: absolute; left: clamp(0.9rem, 3vw, 2rem); right: clamp(0.9rem, 3vw, 2rem); bottom: clamp(0.8rem, 2.5vw, 1.6rem);
   display: flex; flex-direction: column; gap: 0.2rem; color: #fff;
-  text-shadow: 0 1px 2px hsl(220 35% 4% / 0.9);
+  padding: 0.8rem 0.95rem 0.95rem;
 }
 .team-photo__kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: hsl(197 85% 78%); }
 .team-photo__line { font-weight: 600; font-size: clamp(0.9rem, 1.6vw, 1.2rem); line-height: 1.3; }
+@media (min-width: 768px) {
+  .team-photo { aspect-ratio: 2.4 / 1; border-radius: 1.25rem; }
+  .team-photo picture { position: absolute; inset: 0; aspect-ratio: auto; }
+  .team-photo__scrim {
+    display: block; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 45%, hsl(220 30% 5% / 0.78) 100%);
+  }
+  .team-photo__caption {
+    position: absolute; left: clamp(0.9rem, 3vw, 2rem); right: clamp(0.9rem, 3vw, 2rem); bottom: clamp(0.8rem, 2.5vw, 1.6rem);
+    padding: 0; text-shadow: 0 1px 2px hsl(220 35% 4% / 0.9);
+  }
+}
 
 /* The measuring box for every cqw above. Containment makes the card its own
    stacking context, which is fine: the watermark and the photo it blends
