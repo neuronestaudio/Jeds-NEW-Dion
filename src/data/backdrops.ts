@@ -22,13 +22,12 @@ import p2042 from '@/assets/jed-install/prestons-ducted-2042.jpg?url';
 import p2055 from '@/assets/jed-install/prestons-ducted-2055.jpg?url';
 import p2062 from '@/assets/jed-install/prestons-ducted-2062.jpg?url';
 import p2064 from '@/assets/jed-install/prestons-ducted-2064.jpg?url';
-import p2070 from '@/assets/jed-install/prestons-ducted-2070.jpg?url';
 import p2072 from '@/assets/jed-install/prestons-ducted-2072.jpg?url';
 
 export type Backdrop = { src: string; pos: string };
 
 export const BACKDROPS = {
-  installation: { src: p2070, pos: '50% 30%' }, // three techs pushing the unit up
+  installation: { src: p2072, pos: '50% 35%' }, // two techs lifting the truss overhead
   ducted: { src: p2020, pos: '50% 35%' }, // unit meeting the ceiling
   split: { src: p2055, pos: '50% 30%' }, // bracket to brick
   repair: { src: p2041, pos: '50% 35%' }, // measuring at the roller door

@@ -71,7 +71,7 @@ const ROW_TWO: Tile[] = [
 // the Tree of Life Worship Centre in Prestons, shot by JED's own crew.
 const PRESTONS = 'Ducted System Install — Tree of Life Worship Centre';
 const ROW_THREE: Tile[] = [
-  { file: 'prestons-ducted-2070.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
+  { file: 'prestons-ducted-2072.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
   { file: 'prestons-ducted-2037.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
   { file: 'prestons-ducted-2020.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },
   { file: 'prestons-ducted-1992.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial' },

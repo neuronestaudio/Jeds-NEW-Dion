@@ -42,7 +42,7 @@ type Tile = {
 const PRESTONS = 'Ducted Install — Tree of Life Worship Centre';
 
 const TILES: Tile[] = [
-  { file: 'prestons-ducted-2070.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial', size: 'anchor', focus: '50% 30%' },
+  { file: 'prestons-ducted-2072.jpg', title: PRESTONS, location: 'Prestons', type: 'Commercial', size: 'anchor', focus: '45% 40%' },
   { file: 'Residential 1.jpeg', title: 'Modern Home Split System', location: 'Parramatta', type: 'Residential', size: 'std' },
   { file: 'MS 1.jpeg', title: 'Multi-Head Split System', location: 'Bondi', type: 'Residential', size: 'std' },
   { file: 'Commercial 1.jpeg', title: 'Commercial Fitout', location: 'North Sydney', type: 'Commercial', size: 'std' },
