@@ -181,7 +181,7 @@ export function WhyChooseUs() {
           <figcaption className="team-photo__caption">
             <span className="team-photo__kicker">Meet the team</span>
             <span className="team-photo__line">
-              The JED Air Conditioning crew — the people who turn up to your install.
+              Authorised warranty agents and installers for over 10 years, with 20 years of combined servicing experience.
             </span>
           </figcaption>
         </motion.figure>
