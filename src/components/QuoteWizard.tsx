@@ -644,7 +644,7 @@ export function QuoteWizard({ source, compact = false, heading, subheading }: Pr
                     className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-foreground"
                   >
                     <strong className="font-semibold">Heads up:</strong> repair, breakdown and maintenance
-                    visits carry a $200 call-out fee. New installation quotes are free.
+                    visits carry a $200 call-out fee (plus GST). New installation quotes are free.
                   </p>
                 )}
 
